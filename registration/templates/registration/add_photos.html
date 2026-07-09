@@ -1,0 +1,133 @@
+
+{% load static %}
+
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{% static 'css/base_style1.css' %}">
+<style>
+* {
+  box-sizing: border-box;
+}
+body{
+            background-image: url("{% static 'images/chat2.gif' %}");
+            background-position: center;
+            background-size: cover;
+            height: 750px;
+            background-repeat: no-repeat
+        }
+
+        .navbar{
+            background-color: #92def7;
+            overflow: hidden;
+            float: left;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            font-size: 32px;
+            padding: 8px 8px;
+        }
+
+        .navbar a:hover{
+            text-decoration: none;
+        }
+
+        .navbar-right a{
+            margin-left: 16px;
+        }
+#myInput {
+  background-image: url('/css/searchicon.png');
+  background-position: 10px 10px;
+  background-repeat: no-repeat;
+  width: 100%;
+  font-size: 16px;
+  padding: 12px 20px 12px 40px;
+  border: 1px solid #ddd;
+  margin-bottom: 12px;
+}
+
+#myTable {
+  border-collapse: collapse;
+  width: 100%;
+  border: 1px solid #ddd;
+  font-size: 18px;
+}
+
+#myTable th, #myTable td {
+  text-align: left;
+  padding: 12px;
+}
+
+#myTable tr {
+  border-bottom: 1px solid #ddd;
+}
+
+#myTable tr.header, #myTable tr:hover {
+  background-color: #f1f1f1;
+}
+</style>
+</head>
+<body>
+  <div class="sidenav">
+    <div class="row">
+        <a href="/"><div class="col"><h2 style="padding-left: 16px; display: block-content;">PyChat</h2></div></a>
+        <a href="/login" class="login_text">Login</a>
+        <div  style="padding-left: 16px; display: block-content;"><div class="dropdown">
+        <button onclick="myFunction()" class="btn btn-success">Register</button>
+        <div id="myDropdown" class="dropdown-content">
+        <a href="/signup" class="register text">Add User</a>
+        <a href="/add_photos" class="add_photos">Add photos</a>
+<a  href="/train_model" class="train_model">Train model</a>
+</div>
+</div>
+</div>
+</div>
+{% block content %}
+<div class="container" style="background-color: white; padding: 50px; float: ">
+  <input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search for id.." style="float: right;padding: 10px;">
+
+  <table id="myTable">
+    	<tr class="header">
+      	<th width="200">ID</th>
+      	<th width="300">Name</th>
+        <th width="100">Photos</th>
+  	</tr>
+
+  	{% for emp in emp_list %}
+  		<tr style="height: 50px; width: 50px;">
+  			<td>{{emp.id}}</td>
+  			<td><a href="{% url 'click_photos' emp.id %}">{{emp.name}}</a></td>
+        <td>{{emp.num_photos}}</td>
+  		</tr>
+  	{% endfor %}
+  </table>
+</div>
+
+
+
+<script>
+function myFunction() {
+  var input, filter, table, tr, td, i, txtValue;
+  input = document.getElementById("myInput");
+  filter = input.value.toUpperCase();
+  table = document.getElementById("myTable");
+  tr = table.getElementsByTagName("tr");
+  for (i = 0; i < tr.length; i++) {
+    td = tr[i].getElementsByTagName("td")[0];
+    if (td) {
+      txtValue = td.textContent || td.innerText;
+      if (txtValue.toUpperCase().indexOf(filter) > -1) {
+        tr[i].style.display = "";
+      } else {
+        tr[i].style.display = "none";
+      }
+    }       
+  }
+}
+</script>
+<script>
+  function myFunction() {
+      document.getElementById("myDropdown").classList.toggle("show");
+  }
+</script>
+{% endblock %}
+</body>
